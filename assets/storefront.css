@@ -81,7 +81,9 @@
 .product-ebooks .ebook-download:hover { background: #e9e9e9; }
 .product-information { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: 80px; margin-block: 65px 74px; border-top: 1px solid var(--rule); padding-top: 40px; }
 .product-description h2 { margin: 0 0 24px; font-size: 31px; font-weight: 400; letter-spacing: -.025em; }
-.product-description > p:not(.eyebrow) { margin: 0 0 20px; font-size: 18px; line-height: 1.75; }
+.product-description > p:not(.eyebrow, .bulk-discount-note) { margin: 0 0 20px; font-size: 18px; line-height: 1.75; }
+.product-description > .bulk-discount-note { margin: 0 0 20px; font-size: .875rem; line-height: 1.5; }
+.bulk-discount-note a { overflow-wrap: anywhere; text-decoration: underline; }
 .product-description > p:last-child { margin-bottom: 0; }
 .edition-information { padding-top: 4px; }
 .edition-information h2 { margin: 0 0 18px; font-size: 21px; font-weight: 400; }
@@ -177,7 +179,7 @@
   .purchase-panel { padding: 16px; }
   .product-information { grid-template-columns: 1fr; margin-block: 38px 45px; padding-top: 30px; gap: 34px; }
   .product-description h2 { font-size: 29px; margin-bottom: 18px; }
-  .product-description > p:not(.eyebrow) { font-size: 17px; line-height: 1.7; }
+  .product-description > p:not(.eyebrow, .bulk-discount-note) { font-size: 17px; line-height: 1.7; }
   .contents-list-long { columns: 2; }
   .related-books { margin-bottom: 40px; }
   .related-grid { gap: 20px; }

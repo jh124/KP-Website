@@ -181,6 +181,7 @@ for (const book of books) {
       </article>
       <div class="product-information">
         <section class="product-description" aria-labelledby="description-heading"><p class="eyebrow">The book</p><h2 id="description-heading">About this edition</h2>${book.description.map(paragraph => `<p>${escape(paragraph)}</p>`).join("\n")}
+        ${book.bulkDiscountNote === false ? "" : `<p class="bulk-discount-note">If you are ordering 10 or more copies, email <a href="mailto:jack@kidderminsterpress.com">jack@kidderminsterpress.com</a> to ask about a bulk discount.</p>`}
         ${book.compareConfessions ? `<p class="comparison-link"><a href="${prefix}confessions/">Compare the confessions online</a><span>Explore passages side by side in our free reader.</span></p>` : ""}</section>
         <aside class="edition-information" aria-labelledby="edition-heading"><h2 id="edition-heading">Edition details</h2>
           <dl class="edition-details"><div><dt>Format</dt><dd>${escape(book.printFormat)}</dd></div><div><dt>Page count</dt><dd>${book.printPages}</dd></div><div><dt>Trim size</dt><dd>${escape(book.trimSize)}</dd></div><div><dt>First published</dt><dd>${escape(book.originalPublication)}</dd></div><div><dt>This edition published</dt><dd>${book.editionPublicationYear}</dd></div></dl>

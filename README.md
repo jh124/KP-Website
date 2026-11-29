@@ -12,6 +12,8 @@ Edit `data/products.json` with the cover filename, title, author and editors, de
 
 Each entry also lists related book slugs. Put covers in `assets/covers/`, ebooks in `downloads/`, then run `npm run build` and `npm run check`. Commit the generated pages together with the catalogue changes. The old `data/books.json` remains for compatibility with earlier clients.
 
+Product pages include the bulk-discount email note below the description by default. Set `"bulkDiscountNote": false` on an individual entry in `data/products.json` only when that edition should omit it.
+
 The original artwork is retained. The site uses neutral grays except for covers and the red accents of the parallel confessions reader. The homepage and About page share responsive logo sizing. All pages use the same footer. The book page Back link returns to the preceding catalogue or book page, with the catalogue as a direct-entry fallback.
 
 `assets/products.js` loads the official Lulu script once on book pages. Purchasing controls are hidden on Sundays in the visitor's local timezone, replaced by the Lord's Day message, and refreshed on midnight and tab focus.

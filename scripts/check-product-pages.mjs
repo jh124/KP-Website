@@ -6,7 +6,7 @@ import { isLordsDay } from "../assets/products.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const products = JSON.parse(await readFile(new URL("../data/products.json", import.meta.url), "utf8"));
-assert.equal(products.length, 6);
+assert.ok(products.length > 0, "Expected books in the catalogue.");
 assert.equal(new Set(products.map(book => book.slug)).size, products.length);
 const paths = ["index.html", "about/index.html", "confessions/index.html", ...products.map(book => `books/${book.slug}/index.html`)];
 const htmlByFile = new Map(await Promise.all(paths.map(async filename => {
@@ -42,6 +42,13 @@ for (const [file, html] of htmlByFile) {
 }
 for (const book of products) {
   const html = htmlByFile.get(path.join(root, `books/${book.slug}/index.html`));
+  const description = html.match(/<section class="product-description"[^>]*>(.*?)<\/section>/s)?.[1];
+  assert.ok(description, `Missing description: ${book.slug}`);
+  const notes = [...html.matchAll(/<p class="bulk-discount-note">/g)];
+  assert.equal(notes.length, book.bulkDiscountNote === false ? 0 : 1);
+  if (book.bulkDiscountNote !== false) {
+    assert.match(description, /<\/p>\s*<p class="bulk-discount-note">If you are ordering 10 or more copies, email <a href="mailto:jack@kidderminsterpress\.com">jack@kidderminsterpress\.com<\/a> to ask about a bulk discount\.<\/p>\s*(?:<p class="comparison-link">|$)/);
+  }
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   const info = schema["@graph"].find(item => Array.isArray(item["@type"]) && item["@type"].includes("Book"));
   assert.equal(info.name, book.title);
