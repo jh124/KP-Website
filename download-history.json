@@ -3,7 +3,7 @@
   "timeZone": "America/New_York",
   "weekStartsOn": 0,
   "trackingStartedAt": "2026-11-18T19:11:37Z",
-  "recordedAt": "2026-11-29T02:35:38.761Z",
+  "recordedAt": "2026-11-29T10:58:12.500Z",
   "checkedDates": [
     "2026-11-18",
     "2026-11-19",
@@ -15,7 +15,8 @@
     "2026-11-25",
     "2026-11-26",
     "2026-11-27",
-    "2026-11-28"
+    "2026-11-28",
+    "2026-11-29"
   ],
   "assets": {
     "764644733": {
@@ -222,8 +223,10 @@
     },
     "801207017": {
       "name": "baptismal-regeneration-of-elect-infants.pdf",
-      "count": 0,
-      "days": {}
+      "count": 2,
+      "days": {
+        "2026-11-29": 2
+      }
     },
     "801207113": {
       "name": "baxter-a-key-for-catholics.epub",
@@ -260,10 +263,11 @@
     },
     "801207329": {
       "name": "baxter-three-anti-papist-works.pdf",
-      "count": 7,
+      "count": 8,
       "days": {
         "2026-11-27": 3,
-        "2026-11-28": 4
+        "2026-11-28": 4,
+        "2026-11-29": 1
       }
     },
     "801207388": {
