@@ -3,7 +3,7 @@
   "timeZone": "America/New_York",
   "weekStartsOn": 0,
   "trackingStartedAt": "2026-11-18T19:11:37Z",
-  "recordedAt": "2026-11-28T21:28:57.084Z",
+  "recordedAt": "2026-11-29T02:35:38.761Z",
   "checkedDates": [
     "2026-11-18",
     "2026-11-19",
@@ -234,9 +234,10 @@
     },
     "801207155": {
       "name": "baxter-a-key-for-catholics.pdf",
-      "count": 1,
+      "count": 3,
       "days": {
-        "2026-11-27": 1
+        "2026-11-27": 1,
+        "2026-11-28": 2
       }
     },
     "801207226": {
@@ -259,10 +260,10 @@
     },
     "801207329": {
       "name": "baxter-three-anti-papist-works.pdf",
-      "count": 5,
+      "count": 7,
       "days": {
         "2026-11-27": 3,
-        "2026-11-28": 2
+        "2026-11-28": 4
       }
     },
     "801207388": {
