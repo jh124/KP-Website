@@ -3,7 +3,7 @@
   "timeZone": "America/New_York",
   "weekStartsOn": 0,
   "trackingStartedAt": "2026-11-18T19:11:37Z",
-  "recordedAt": "2026-11-29T10:58:12.500Z",
+  "recordedAt": "2026-11-29T19:08:02.680Z",
   "checkedDates": [
     "2026-11-18",
     "2026-11-19",
@@ -223,9 +223,9 @@
     },
     "801207017": {
       "name": "baptismal-regeneration-of-elect-infants.pdf",
-      "count": 2,
+      "count": 3,
       "days": {
-        "2026-11-29": 2
+        "2026-11-29": 3
       }
     },
     "801207113": {
@@ -237,10 +237,11 @@
     },
     "801207155": {
       "name": "baxter-a-key-for-catholics.pdf",
-      "count": 3,
+      "count": 4,
       "days": {
         "2026-11-27": 1,
-        "2026-11-28": 2
+        "2026-11-28": 2,
+        "2026-11-29": 1
       }
     },
     "801207226": {
