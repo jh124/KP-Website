@@ -3,7 +3,7 @@
   "timeZone": "America/New_York",
   "weekStartsOn": 0,
   "trackingStartedAt": "2026-11-18T19:11:37Z",
-  "recordedAt": "2026-11-29T19:08:02.680Z",
+  "recordedAt": "2026-11-30T01:20:14.413Z",
   "checkedDates": [
     "2026-11-18",
     "2026-11-19",
@@ -223,9 +223,9 @@
     },
     "801207017": {
       "name": "baptismal-regeneration-of-elect-infants.pdf",
-      "count": 3,
+      "count": 4,
       "days": {
-        "2026-11-29": 3
+        "2026-11-29": 4
       }
     },
     "801207113": {
@@ -292,9 +292,10 @@
     },
     "801207498": {
       "name": "reformed-confessions-reader.pdf",
-      "count": 1,
+      "count": 2,
       "days": {
-        "2026-11-27": 1
+        "2026-11-27": 1,
+        "2026-11-29": 1
       }
     }
   }
