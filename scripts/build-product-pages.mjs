@@ -218,7 +218,7 @@ const supportTitle = "Support Kidderminster Press";
 const options = [
   { title: "Monthly support", price: "$5", period: "/ month", label: "Give $5 monthly", url: support.monthlyFive },
   { title: "Extra monthly support", price: "$15", period: "/ month", label: "Give $15 monthly", url: support.monthlyFifteen },
-  { title: "One-time gift", price: "Choose your amount", period: "$5 suggested", label: "Give once", url: support.oneTime },
+  { title: "One-time gift", price: "Choose your amount", label: "Give once", url: support.oneTime },
 ];
 const supportPage = `<!doctype html>
 <html lang="en">
@@ -232,7 +232,7 @@ const supportPage = `<!doctype html>
         <p>${supportDescription}</p>
       </section>
       <ul class="support-options" aria-label="Ways to support Kidderminster Press">
-        ${options.map(({ title, price, period, label, url }) => `<li class="support-option"><h2>${title}</h2><p class="support-price">${price}</p><p class="support-period">${period}</p><a class="support-button" href="${escape(url)}">${label}</a></li>`).join("\n        ")}
+        ${options.map(({ title, price, period, label, url }) => `<li class="support-option"><h2>${title}</h2><p class="support-price">${price}</p>${period ? `<p class="support-period">${period}</p>` : ""}<a class="support-button" href="${escape(url)}">${label}</a></li>`).join("\n        ")}
       </ul>
       <div class="support-details">
         <p>Support is optional. Both monthly amounts fund the same work; all ebooks remain free.</p>
