@@ -1,1 +1,6 @@
-{"checkoutUrl":"https://buy.stripe.com/aFadRbgIH2Rk5JF8hu93y00"}
+{
+  "oneTime": "https://buy.stripe.com/aFadRbgIH2Rk5JF8hu93y00",
+  "monthlyFive": "https://buy.stripe.com/00w00l3VVgIab3ZcxK93y01",
+  "monthlyFifteen": "https://buy.stripe.com/bJeeVf78777A8VRapC93y02",
+  "manage": "https://billing.stripe.com/p/login/aFadRbgIH2Rk5JF8hu93y00"
+}

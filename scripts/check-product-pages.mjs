@@ -8,7 +8,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const products = JSON.parse(await readFile(new URL("../data/products.json", import.meta.url), "utf8"));
 assert.ok(products.length > 0, "Expected books in the catalogue.");
 assert.equal(new Set(products.map(book => book.slug)).size, products.length);
-const paths = ["index.html", "about/index.html", "confessions/index.html", ...products.map(book => `books/${book.slug}/index.html`)];
+const paths = ["index.html", "about/index.html", "confessions/index.html", "support/index.html", ...products.map(book => `books/${book.slug}/index.html`)];
 const htmlByFile = new Map(await Promise.all(paths.map(async filename => {
   const file = path.join(root, filename);
   return [file, await readFile(file, "utf8")];
@@ -39,6 +39,17 @@ for (const [file, html] of htmlByFile) {
     }
     checkedLinks++;
   }
+}
+const support = JSON.parse(await readFile(path.join(root, "data/support.json"), "utf8"));
+const supportHtml = htmlByFile.get(path.join(root, "support/index.html"));
+for (const [key, label] of [["monthlyFive", "Give $5 monthly"], ["monthlyFifteen", "Give $15 monthly"], ["oneTime", "Give once"]]) {
+  assert.ok(supportHtml.includes(`href="${support[key]}">${label}</a>`));
+}
+assert.ok(supportHtml.includes(`href="${support.manage}">Manage or cancel monthly support</a>`));
+assert.match(supportHtml, /Monthly support renews until canceled/);
+for (const [file, html] of htmlByFile) {
+  if (file.endsWith("/support/index.html")) continue;
+  assert.match(html, /href="(?:\.\.\/|\.\/)+support\/">Support Kidderminster Press<\/a>/);
 }
 for (const book of products) {
   const html = htmlByFile.get(path.join(root, `books/${book.slug}/index.html`));

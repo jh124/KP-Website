@@ -6,9 +6,14 @@ const newsletter = (await readFile(new URL("templates/newsletter.html", import.m
   .replace("publicaions", "publications")
   .replace('<input type="email"', '<input aria-label="Email address" type="email"');
 const origin = "https://kidderminsterpress.com";
-const { checkoutUrl: supportCheckout } = JSON.parse(await readFile(new URL("data/support.json", root), "utf8"));
-if (supportCheckout !== null && !/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_-]+$/.test(supportCheckout)) {
-  throw new Error("Use a Stripe-hosted Payment Link for reader support, or null to leave it unpublished.");
+const support = JSON.parse(await readFile(new URL("data/support.json", root), "utf8"));
+const stripeCheckout = /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_-]+$/;
+const stripePortal = /^https:\/\/billing\.stripe\.com\/p\/login\/[A-Za-z0-9_-]+$/;
+const paymentLinks = [support.oneTime, support.monthlyFive, support.monthlyFifteen];
+if (paymentLinks.some(link => typeof link !== "string" || !stripeCheckout.test(link)) ||
+    new Set(paymentLinks).size !== paymentLinks.length ||
+    typeof support.manage !== "string" || !stripePortal.test(support.manage)) {
+  throw new Error("Reader support needs three different Stripe checkout links and a Stripe billing portal.");
 }
 const release = "https://github.com/jh124/KP-Website/releases/latest/download/";
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -31,7 +36,7 @@ function cartButton(book) {
   return `<lulu-buy-button data-purchase-controls buy-button-id="${escape(widget.buyButtonId)}" variant="button-only"></lulu-buy-button>`;
 }
 
-function head({ title, description, prefix, pathname = "/", book, schema }) {
+function head({ title, description, prefix, pathname = "/", book, schema, extraStyles }) {
   const image = book ? `${origin}/assets/covers/${book.cover}` : `${origin}/assets/kp-link-preview.png`;
   const imageAlt = book ? `Front cover of ${book.title}` : "Kidderminster Press logo";
   return `<head>
@@ -59,7 +64,7 @@ function head({ title, description, prefix, pathname = "/", book, schema }) {
     <link rel="mask-icon" href="${prefix}safari-pinned-tab.svg" color="#292929">
     <link rel="stylesheet" href="${prefix}assets/styles.css?v=shared-footer-1">
     <link rel="stylesheet" href="${prefix}assets/storefront.css?v=${book?.salePrice ? "sale-prices-1" : "simple-cards-1"}">
-    <script defer src="${prefix}assets/mobile-menu.js?v=footer-back-1"></script>
+    ${extraStyles ? `<link rel="stylesheet" href="${prefix}assets/${extraStyles}">\n    ` : ""}<script defer src="${prefix}assets/mobile-menu.js?v=footer-back-1"></script>
     <script type="module" src="${prefix}assets/products.js"></script>
     <script type="application/ld+json">${json(schema)}</script>
   </head>`;
@@ -82,18 +87,18 @@ function header(prefix, current = "") {
     </header>`;
 }
 
-function supportLink() {
-  return supportCheckout ? `<a href="${escape(supportCheckout)}">Support Kidderminster Press</a>` : "";
+function supportLink(prefix) {
+  return `<a href="${prefix}support/">Support Kidderminster Press</a>`;
 }
 
-function ebookSupport() {
-  return supportCheckout ? `<p class="ebook-support">${supportLink()}<br>If this free edition was useful to you, you can leave a tip to help us prepare more books like it. Every PDF and EPUB will remain free.</p>` : "";
+function ebookSupport(prefix) {
+  return `<p class="ebook-support">${supportLink(prefix)}<br>If this free edition was useful to you, you can help us prepare more books like it. Every PDF and EPUB will remain free.</p>`;
 }
 
 function footer(prefix) {
   return `<footer class="site-footer storefront-footer wrap">
       <p>© <span id="year" data-current-year>${new Date().getFullYear()}</span> Kidderminster Press</p>
-      <div><a href="${prefix}about/">About</a><a href="https://x.com/kidderpress?s=11" target="_blank" rel="noopener noreferrer">Follow on X</a><a href="mailto:jack@kidderminsterpress.com">Contact: jack@kidderminsterpress.com</a>${supportLink()}</div>
+      <div><a href="${prefix}about/">About</a><a href="https://x.com/kidderpress?s=11" target="_blank" rel="noopener noreferrer">Follow on X</a><a href="mailto:jack@kidderminsterpress.com">Contact: jack@kidderminsterpress.com</a>${supportLink(prefix)}</div>
     </footer>`;
 }
 
@@ -176,7 +181,7 @@ for (const book of books) {
             <div class="purchase-heading"><div><h2 id="print-heading">${escape(book.printFormat)}</h2><p>${escape(book.edition)}</p></div>${printPrice(book)}</div>
             <div class="purchase-widget-slot" data-lulu-slot="${book.slug}">${cartButton(book)}<p class="lords-day-message" data-lords-day-message role="status" hidden>Books are not available for purchase on the Lord’s Day. Please check back tomorrow.</p></div>
           </section>
-          <section id="ebooks" class="product-ebooks" aria-labelledby="ebooks-heading"><h2 id="ebooks-heading">Free ebook</h2><p>Download the complete book. No sign-up required.</p>${downloads(book)}${ebookSupport()}</section>
+          <section id="ebooks" class="product-ebooks" aria-labelledby="ebooks-heading"><h2 id="ebooks-heading">Free ebook</h2><p>Download the complete book. No sign-up required.</p>${downloads(book)}${ebookSupport(prefix)}</section>
         </div>
       </article>
       <div class="product-information">
@@ -208,6 +213,38 @@ for (const [page, current] of [["about/index.html", "about"], ["confessions/inde
   await writeFile(file, html.replace(/[ \t]+$/gm, "").replace("publicaions", "publications"));
 }
 
-const sitemap = ["/", "/about/", "/confessions/", ...books.map(bookUrl)];
+const supportDescription = "If you’ve found our free PDFs and EPUBs useful, you can help us keep them free and bring more hard-to-find works of Christian theology back into print.";
+const supportTitle = "Support Kidderminster Press";
+const options = [
+  { title: "Monthly support", price: "$5", period: "/ month", label: "Give $5 monthly", url: support.monthlyFive },
+  { title: "Extra monthly support", price: "$15", period: "/ month", label: "Give $15 monthly", url: support.monthlyFifteen },
+  { title: "One-time gift", price: "Choose your amount", period: "$5 suggested", label: "Give once", url: support.oneTime },
+];
+const supportPage = `<!doctype html>
+<html lang="en">
+  ${head({ title: supportTitle, description: supportDescription, prefix: "../", pathname: "/support/", extraStyles: "support.css", schema: { "@context": "https://schema.org", "@type": "WebPage", name: supportTitle, url: `${origin}/support/` } })}
+  <body class="storefront-page">
+    ${header("../")}
+    <main class="wrap support-page">
+      <section class="storefront-intro support-intro" aria-labelledby="support-title">
+        <img class="crest" src="../assets/crest.svg" alt="" width="74" height="74">
+        <h1 id="support-title">${supportTitle}</h1>
+        <p>${supportDescription}</p>
+      </section>
+      <ul class="support-options" aria-label="Ways to support Kidderminster Press">
+        ${options.map(({ title, price, period, label, url }) => `<li class="support-option"><h2>${title}</h2><p class="support-price">${price}</p><p class="support-period">${period}</p><a class="support-button" href="${escape(url)}">${label}</a></li>`).join("\n        ")}
+      </ul>
+      <div class="support-details">
+        <p>Support is optional. Both monthly amounts fund the same work; all ebooks remain free.</p>
+        <p>Monthly support renews until canceled. <a href="${escape(support.manage)}">Manage or cancel monthly support</a>.</p>
+      </div>
+    </main>
+    ${footer("../")}
+  </body>
+</html>
+`;
+await mkdir(new URL("support/", root), { recursive: true });
+await writeFile(new URL("support/index.html", root), supportPage);
+const sitemap = ["/", "/about/", "/confessions/", "/support/", ...books.map(bookUrl)];
 await writeFile(new URL("sitemap.xml", root), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map(pathname => `  <url><loc>${origin}${pathname}</loc></url>`).join("\n")}\n</urlset>\n`);
 console.log(`Generated a static catalogue, ${books.length} dedicated book pages, and shared navigation.`);
