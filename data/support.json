@@ -1,6 +1,7 @@
 {
   "oneTime": "https://buy.stripe.com/aFadRbgIH2Rk5JF8hu93y00",
   "monthlyFive": "https://buy.stripe.com/00w00l3VVgIab3ZcxK93y01",
-  "monthlyFifteen": "https://buy.stripe.com/bJeeVf78777A8VRapC93y02",
+  "monthlyTwentyFive": "https://buy.stripe.com/fZubJ3eAzdvY5JF7dq93y03",
+  "monthlyHundred": "https://buy.stripe.com/5kQdRbcsrgIa7RN1T693y04",
   "manage": "https://billing.stripe.com/p/login/aFadRbgIH2Rk5JF8hu93y00"
 }

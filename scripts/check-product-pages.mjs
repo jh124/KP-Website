@@ -42,9 +42,15 @@ for (const [file, html] of htmlByFile) {
 }
 const support = JSON.parse(await readFile(path.join(root, "data/support.json"), "utf8"));
 const supportHtml = htmlByFile.get(path.join(root, "support/index.html"));
-for (const [key, label] of [["monthlyFive", "Give $5 monthly"], ["monthlyFifteen", "Give $15 monthly"], ["oneTime", "Give once"]]) {
-  assert.ok(supportHtml.includes(`href="${support[key]}">${label}</a>`));
-}
+const expectedSupportOptions = [
+  ["One-time gift", "oneTime", "Give once"],
+  ["Monthly support", "monthlyFive", "Give $5 monthly"],
+  ["Extra monthly support", "monthlyTwentyFive", "Give $25 monthly"],
+  ["Insane monthly support", "monthlyHundred", "Give $100 monthly"],
+];
+const actualSupportOptions = [...supportHtml.matchAll(/<li class="support-option"><h2>(.*?)<\/h2>.*?<a class="support-button" href="([^"]+)">(.*?)<\/a><\/li>/g)];
+assert.deepEqual(actualSupportOptions.map(([, title, href, label]) => [title, href, label]),
+  expectedSupportOptions.map(([title, key, label]) => [title, support[key], label]));
 assert.ok(supportHtml.includes(`href="${support.manage}">Manage or cancel monthly support</a>`));
 assert.match(supportHtml, /Monthly support renews until canceled/);
 for (const [file, html] of htmlByFile) {

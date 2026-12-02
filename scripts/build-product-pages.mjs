@@ -9,11 +9,11 @@ const origin = "https://kidderminsterpress.com";
 const support = JSON.parse(await readFile(new URL("data/support.json", root), "utf8"));
 const stripeCheckout = /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_-]+$/;
 const stripePortal = /^https:\/\/billing\.stripe\.com\/p\/login\/[A-Za-z0-9_-]+$/;
-const paymentLinks = [support.oneTime, support.monthlyFive, support.monthlyFifteen];
+const paymentLinks = [support.oneTime, support.monthlyFive, support.monthlyTwentyFive, support.monthlyHundred];
 if (paymentLinks.some(link => typeof link !== "string" || !stripeCheckout.test(link)) ||
     new Set(paymentLinks).size !== paymentLinks.length ||
     typeof support.manage !== "string" || !stripePortal.test(support.manage)) {
-  throw new Error("Reader support needs three different Stripe checkout links and a Stripe billing portal.");
+  throw new Error("Reader support needs four different Stripe checkout links and a Stripe billing portal.");
 }
 const release = "https://github.com/jh124/KP-Website/releases/latest/download/";
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -216,13 +216,14 @@ for (const [page, current] of [["about/index.html", "about"], ["confessions/inde
 const supportDescription = "If you’ve found our free PDFs and EPUBs useful, you can help us keep them free and bring more hard-to-find works of Christian theology back into print.";
 const supportTitle = "Support Kidderminster Press";
 const options = [
-  { title: "Monthly support", price: "$5", period: "/ month", label: "Give $5 monthly", url: support.monthlyFive },
-  { title: "Extra monthly support", price: "$15", period: "/ month", label: "Give $15 monthly", url: support.monthlyFifteen },
   { title: "One-time gift", price: "Choose your amount", label: "Give once", url: support.oneTime },
+  { title: "Monthly support", price: "$5", period: "/ month", label: "Give $5 monthly", url: support.monthlyFive },
+  { title: "Extra monthly support", price: "$25", period: "/ month", label: "Give $25 monthly", url: support.monthlyTwentyFive },
+  { title: "Insane monthly support", price: "$100", period: "/ month", label: "Give $100 monthly", url: support.monthlyHundred },
 ];
 const supportPage = `<!doctype html>
 <html lang="en">
-  ${head({ title: supportTitle, description: supportDescription, prefix: "../", pathname: "/support/", extraStyles: "support.css", schema: { "@context": "https://schema.org", "@type": "WebPage", name: supportTitle, url: `${origin}/support/` } })}
+  ${head({ title: supportTitle, description: supportDescription, prefix: "../", pathname: "/support/", extraStyles: "support.css?v=four-options-1", schema: { "@context": "https://schema.org", "@type": "WebPage", name: supportTitle, url: `${origin}/support/` } })}
   <body class="storefront-page">
     ${header("../")}
     <main class="wrap support-page">
@@ -235,7 +236,7 @@ const supportPage = `<!doctype html>
         ${options.map(({ title, price, period, label, url }) => `<li class="support-option"><h2>${title}</h2><p class="support-price">${price}</p>${period ? `<p class="support-period">${period}</p>` : ""}<a class="support-button" href="${escape(url)}">${label}</a></li>`).join("\n        ")}
       </ul>
       <div class="support-details">
-        <p>Support is optional. Both monthly amounts fund the same work; all ebooks remain free.</p>
+        <p>Support is optional. All monthly amounts fund the same work; all ebooks remain free.</p>
         <p>Monthly support renews until canceled. <a href="${escape(support.manage)}">Manage or cancel monthly support</a>.</p>
       </div>
     </main>

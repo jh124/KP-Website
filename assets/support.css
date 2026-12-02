@@ -9,7 +9,7 @@
   margin: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 .support-option {
@@ -41,6 +41,9 @@
 .support-details { margin-top: 22px; text-align: center; font: 14px/1.55 var(--sans); }
 .support-details p { margin: 6px 0; }
 .support-details a { text-underline-offset: .15em; }
+@media (min-width: 671px) and (max-width: 800px) {
+  .support-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 670px) {
   .support-options { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .support-option {
