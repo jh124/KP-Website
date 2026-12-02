@@ -58,3 +58,16 @@
   .support-price { margin: 4px 0 0; font-size: clamp(17px, 5vw, 24px); }
   .support-period { margin: 2px 0 0; font-size: 12px; }
 }
+
+/* The one-time gift has no billing period. Center its amount in the remaining space. */
+.support-option:has(> .support-price + .support-button) {
+  display: flex;
+  align-items: stretch;
+  text-align: center;
+}
+.support-price:has(+ .support-button) {
+  font-size: clamp(16px, 4.5vw, 23px);
+  margin-block: auto;
+  padding-block: 6px;
+}
+.support-price + .support-button { margin-top: 0; }

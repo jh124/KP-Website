@@ -223,7 +223,7 @@ const options = [
 ];
 const supportPage = `<!doctype html>
 <html lang="en">
-  ${head({ title: supportTitle, description: supportDescription, prefix: "../", pathname: "/support/", extraStyles: "support.css?v=four-options-1", schema: { "@context": "https://schema.org", "@type": "WebPage", name: supportTitle, url: `${origin}/support/` } })}
+  ${head({ title: supportTitle, description: supportDescription, prefix: "../", pathname: "/support/", extraStyles: "support.css?v=gift-layout-1", schema: { "@context": "https://schema.org", "@type": "WebPage", name: supportTitle, url: `${origin}/support/` } })}
   <body class="storefront-page">
     ${header("../")}
     <main class="wrap support-page">
