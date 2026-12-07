@@ -1,5 +1,116 @@
 [
   {
+    "slug": "gouge-sabbaths-sanctification",
+    "title": "The Sabbath’s Sanctification",
+    "author": "William Gouge",
+    "editors": [
+      "Jackson Harper"
+    ],
+    "category": "Christian life",
+    "cover": "gouge-sabbaths-sanctification.jpg",
+    "coverWidth": 1650,
+    "coverHeight": 2550,
+    "summary": "William Gouge’s catechism on sanctifying the Lord’s Day, with a foreword by James Baird.",
+    "description": [
+      "“Perhaps no other commandment is more frequently violated by Christians today than the Fourth Commandment. Most evangelical Christians today view it as requiring nothing more than attending church on Sunday–and only about 50% of them attend church every week! Needless to say, Gouge’s teaching is unlikely to receive a popular welcome. But does that make it untrue? Even amongst Reformed Presbyterians, few of us may truthfully say we follow Gouge’s instructions. And does that yet make his teaching invalid? Many of us may disagree with Gouge. And yet does that make his guidance useless and of no benefit?”",
+      "— From the foreword"
+    ],
+    "edition": "Lightly modernized, with a foreword by James Baird",
+    "printFormat": "Paperback",
+    "printPages": 56,
+    "price": "8.00",
+    "currency": "USD",
+    "pdf": "gouge-sabbaths-sanctification.pdf",
+    "epub": "gouge-sabbaths-sanctification.epub",
+    "pdfPages": 49,
+    "related": [
+      "augustine-on-marriage-and-concupiscence",
+      "lawson-magna-charta"
+    ],
+    "luluCartWidget": {
+      "buyButtonId": "8f6e247b-76ab-44ba-8e56-daf84af0e101",
+      "variant": "button-only"
+    },
+    "sourceBuyButtonId": "8f6e247b-76ab-44ba-8e56-daf84af0e101",
+    "trimSize": "5.5 × 8.5 in",
+    "editionPublicationYear": 2026,
+    "originalPublication": "1641"
+  },
+  {
+    "slug": "augustine-on-marriage-and-concupiscence",
+    "title": "On Marriage and Concupiscence",
+    "author": "Augustine of Hippo",
+    "editors": [
+      "Jackson Harper"
+    ],
+    "category": "Christian life",
+    "cover": "augustine-on-marriage-and-concupiscence.jpg",
+    "coverWidth": 1326,
+    "coverHeight": 2050,
+    "summary": "Augustine’s anti-Pelagian defence of marriage and account of concupiscence and original sin.",
+    "description": [
+      "In On Marriage and Concupiscence, Augustine takes up the questions of marriage, sexual desire, and original sin. Writing against the Pelagians, he defends marriage as a real good while arguing that concupiscence is a consequence of the fall, not part of humanity’s original created goodness. That distinction helps illuminate his teaching on original sin and infant baptism, as well as his understanding of the relationship between nature and grace.",
+      "The church today is often better at echoing the world’s sexual ethic than at challenging it. For centuries, Christians looked to Augustine for help thinking about marriage and desire. We would do well to listen to him again. This classic shows why Augustine remains one of the church’s greatest teachers. Christians, married or single, will find much here to help them think more clearly and speak more courageously about sex, desire, and marriage."
+    ],
+    "edition": "Holmes–Warfield translation",
+    "printFormat": "Paperback",
+    "printPages": 147,
+    "price": "11.00",
+    "currency": "USD",
+    "pdf": "augustine-on-marriage-and-concupiscence.pdf",
+    "epub": "augustine-on-marriage-and-concupiscence.epub",
+    "pdfPages": 141,
+    "related": [
+      "gouge-sabbaths-sanctification",
+      "lawson-magna-charta"
+    ],
+    "luluCartWidget": {
+      "buyButtonId": "8f39860f-9e9a-42d6-b763-398a9569844d",
+      "variant": "button-only"
+    },
+    "sourceBuyButtonId": "8f39860f-9e9a-42d6-b763-398a9569844d",
+    "trimSize": "5.5 × 8.5 in",
+    "editionPublicationYear": 2026,
+    "originalPublication": "419–420"
+  },
+  {
+    "slug": "lawson-magna-charta",
+    "title": "Magna Charta",
+    "author": "George Lawson",
+    "editors": [
+      "Jackson Harper"
+    ],
+    "category": "Confessions & catechisms",
+    "cover": "lawson-magna-charta.jpg",
+    "coverWidth": 1650,
+    "coverHeight": 2550,
+    "summary": "George Lawson on the Great Commission and what Christians promise in baptism.",
+    "description": [
+      "George Lawson wrote Magna Charta for people who were proud to call themselves Christians but knew little of the faith they professed or of what they had promised in baptism. To remind them of both, he turned to the closing words of Matthew’s Gospel. There, in three verses, Lawson finds what he calls “the grand Charter of our profession”: the risen Christ declares his authority, sends his apostles to teach and baptise all nations, and promises to be with his Church to the end of the world.",
+      "Lawson is now remembered chiefly as an early critic of Thomas Hobbes, but his political method of theology (organizing theology around God’s government) also helped shape Richard Baxter’s own method. In Magna Charta, Lawson brings that approach down to the level of an ordinary Christian’s life. He shows how the Apostles’ Creed helps us read Scripture, how baptism binds us to confess the faith and obey Christ, and how the Lord’s Prayer gives shape to our own prayers. The result is a short manual of Christian faith and practice built around the Great Commission."
+    ],
+    "edition": "Lightly modernized",
+    "printFormat": "Paperback",
+    "printPages": 137,
+    "price": "11.00",
+    "currency": "USD",
+    "pdf": "lawson-magna-charta.pdf",
+    "epub": "lawson-magna-charta.epub",
+    "pdfPages": 125,
+    "related": [
+      "gouge-sabbaths-sanctification",
+      "augustine-on-marriage-and-concupiscence"
+    ],
+    "luluCartWidget": {
+      "buyButtonId": "6c50f3ed-819a-4589-9824-53c3dbdf6ce3",
+      "variant": "button-only"
+    },
+    "sourceBuyButtonId": "6c50f3ed-819a-4589-9824-53c3dbdf6ce3",
+    "trimSize": "5.5 × 8.5 in",
+    "editionPublicationYear": 2026,
+    "originalPublication": "1687"
+  },
+  {
     "slug": "baptismal-regeneration-of-elect-infants",
     "title": "Baptismal Regeneration of Elect Infants",
     "author": "Cornelius Burges",
