@@ -3,7 +3,7 @@
   "timeZone": "America/New_York",
   "weekStartsOn": 0,
   "trackingStartedAt": "2026-11-18T19:11:37Z",
-  "recordedAt": "2026-12-08T01:08:27.349Z",
+  "recordedAt": "2026-12-08T11:51:57.337Z",
   "checkedDates": [
     "2026-11-18",
     "2026-11-19",
@@ -24,7 +24,8 @@
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-08"
   ],
   "assets": {
     "764644733": {
@@ -363,16 +364,18 @@
     },
     "847655836": {
       "name": "augustine-on-marriage-and-concupiscence.epub",
-      "count": 3,
+      "count": 7,
       "days": {
-        "2026-12-07": 3
+        "2026-12-07": 3,
+        "2026-12-08": 4
       }
     },
     "847655893": {
       "name": "augustine-on-marriage-and-concupiscence.pdf",
-      "count": 7,
+      "count": 15,
       "days": {
-        "2026-12-07": 7
+        "2026-12-07": 7,
+        "2026-12-08": 8
       }
     },
     "847655937": {
@@ -382,9 +385,10 @@
     },
     "847655981": {
       "name": "baptismal-regeneration-of-elect-infants.pdf",
-      "count": 2,
+      "count": 8,
       "days": {
-        "2026-12-07": 2
+        "2026-12-07": 2,
+        "2026-12-08": 6
       }
     },
     "847656033": {
@@ -394,20 +398,25 @@
     },
     "847656090": {
       "name": "baxter-a-key-for-catholics.pdf",
-      "count": 1,
+      "count": 5,
       "days": {
-        "2026-12-07": 1
+        "2026-12-07": 1,
+        "2026-12-08": 4
       }
     },
     "847656179": {
       "name": "baxter-cure-of-melancholy-and-gods-goodness-vindicated.epub",
-      "count": 0,
-      "days": {}
+      "count": 1,
+      "days": {
+        "2026-12-08": 1
+      }
     },
     "847656238": {
       "name": "baxter-cure-of-melancholy-and-gods-goodness-vindicated.pdf",
-      "count": 0,
-      "days": {}
+      "count": 3,
+      "days": {
+        "2026-12-08": 3
+      }
     },
     "847656292": {
       "name": "baxter-three-anti-papist-works.epub",
@@ -416,23 +425,26 @@
     },
     "847656359": {
       "name": "baxter-three-anti-papist-works.pdf",
-      "count": 1,
+      "count": 3,
       "days": {
-        "2026-12-07": 1
+        "2026-12-07": 1,
+        "2026-12-08": 2
       }
     },
     "847656438": {
       "name": "gouge-sabbaths-sanctification.epub",
-      "count": 4,
+      "count": 7,
       "days": {
-        "2026-12-07": 4
+        "2026-12-07": 4,
+        "2026-12-08": 3
       }
     },
     "847656506": {
       "name": "gouge-sabbaths-sanctification.pdf",
-      "count": 9,
+      "count": 16,
       "days": {
-        "2026-12-07": 9
+        "2026-12-07": 9,
+        "2026-12-08": 7
       }
     },
     "847656569": {
@@ -442,21 +454,25 @@
     },
     "847656608": {
       "name": "james-hadow-two-works.pdf",
-      "count": 0,
-      "days": {}
+      "count": 3,
+      "days": {
+        "2026-12-08": 3
+      }
     },
     "847656652": {
       "name": "lawson-magna-charta.epub",
-      "count": 2,
+      "count": 4,
       "days": {
-        "2026-12-07": 2
+        "2026-12-07": 2,
+        "2026-12-08": 2
       }
     },
     "847656708": {
       "name": "lawson-magna-charta.pdf",
-      "count": 5,
+      "count": 13,
       "days": {
-        "2026-12-07": 5
+        "2026-12-07": 5,
+        "2026-12-08": 8
       }
     },
     "847656751": {
@@ -466,8 +482,10 @@
     },
     "847656786": {
       "name": "reformed-confessions-reader.pdf",
-      "count": 0,
-      "days": {}
+      "count": 4,
+      "days": {
+        "2026-12-08": 4
+      }
     }
   }
 }
