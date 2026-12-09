@@ -3,7 +3,7 @@
   "timeZone": "America/New_York",
   "weekStartsOn": 0,
   "trackingStartedAt": "2026-11-18T19:11:37Z",
-  "recordedAt": "2026-12-09T07:37:02.601Z",
+  "recordedAt": "2026-12-09T22:45:13.322Z",
   "checkedDates": [
     "2026-11-18",
     "2026-11-19",
@@ -365,20 +365,20 @@
     },
     "847655836": {
       "name": "augustine-on-marriage-and-concupiscence.epub",
-      "count": 15,
+      "count": 17,
       "days": {
         "2026-12-07": 3,
         "2026-12-08": 11,
-        "2026-12-09": 1
+        "2026-12-09": 3
       }
     },
     "847655893": {
       "name": "augustine-on-marriage-and-concupiscence.pdf",
-      "count": 23,
+      "count": 26,
       "days": {
         "2026-12-07": 7,
         "2026-12-08": 15,
-        "2026-12-09": 1
+        "2026-12-09": 4
       }
     },
     "847655937": {
@@ -399,18 +399,19 @@
     },
     "847656033": {
       "name": "baxter-a-key-for-catholics.epub",
-      "count": 1,
+      "count": 2,
       "days": {
-        "2026-12-08": 1
+        "2026-12-08": 1,
+        "2026-12-09": 1
       }
     },
     "847656090": {
       "name": "baxter-a-key-for-catholics.pdf",
-      "count": 8,
+      "count": 9,
       "days": {
         "2026-12-07": 1,
         "2026-12-08": 6,
-        "2026-12-09": 1
+        "2026-12-09": 2
       }
     },
     "847656179": {
@@ -422,43 +423,45 @@
     },
     "847656238": {
       "name": "baxter-cure-of-melancholy-and-gods-goodness-vindicated.pdf",
-      "count": 5,
+      "count": 6,
       "days": {
-        "2026-12-08": 5
+        "2026-12-08": 5,
+        "2026-12-09": 1
       }
     },
     "847656292": {
       "name": "baxter-three-anti-papist-works.epub",
-      "count": 1,
+      "count": 2,
       "days": {
-        "2026-12-08": 1
+        "2026-12-08": 1,
+        "2026-12-09": 1
       }
     },
     "847656359": {
       "name": "baxter-three-anti-papist-works.pdf",
-      "count": 6,
+      "count": 7,
       "days": {
         "2026-12-07": 1,
         "2026-12-08": 4,
-        "2026-12-09": 1
+        "2026-12-09": 2
       }
     },
     "847656438": {
       "name": "gouge-sabbaths-sanctification.epub",
-      "count": 12,
+      "count": 15,
       "days": {
         "2026-12-07": 4,
         "2026-12-08": 7,
-        "2026-12-09": 1
+        "2026-12-09": 4
       }
     },
     "847656506": {
       "name": "gouge-sabbaths-sanctification.pdf",
-      "count": 35,
+      "count": 37,
       "days": {
         "2026-12-07": 9,
         "2026-12-08": 22,
-        "2026-12-09": 4
+        "2026-12-09": 6
       }
     },
     "847656569": {
@@ -485,26 +488,27 @@
     },
     "847656708": {
       "name": "lawson-magna-charta.pdf",
-      "count": 19,
+      "count": 25,
       "days": {
         "2026-12-07": 5,
         "2026-12-08": 10,
-        "2026-12-09": 4
+        "2026-12-09": 10
       }
     },
     "847656751": {
       "name": "reformed-confessions-reader.epub",
-      "count": 1,
+      "count": 2,
       "days": {
-        "2026-12-08": 1
+        "2026-12-08": 1,
+        "2026-12-09": 1
       }
     },
     "847656786": {
       "name": "reformed-confessions-reader.pdf",
-      "count": 8,
+      "count": 9,
       "days": {
         "2026-12-08": 6,
-        "2026-12-09": 2
+        "2026-12-09": 3
       }
     }
   }
