@@ -92,7 +92,7 @@ function supportLink(prefix) {
 }
 
 function ebookSupport(prefix) {
-  return `<p class="ebook-support">${supportLink(prefix)}<br>If this free edition was useful to you, you can help us prepare more books like it. Every PDF and EPUB will remain free.</p>`;
+  return `<p class="ebook-support">${supportLink(prefix)}<br>If this free edition was useful to you, you can help us prepare more books like it.</p>`;
 }
 
 function footer(prefix) {
@@ -131,7 +131,7 @@ const homeSchema = {
 
 const home = `<!doctype html>
 <html lang="en">
-  ${head({ title: "Kidderminster Press | Reformed Books & Free Ebooks", description: "Explore English Presbyterian and Reformed theology from Kidderminster Press. Browse our print editions and download free PDF and EPUB ebooks.", prefix: "./", schema: homeSchema })}
+  ${head({ title: "Kidderminster Press | Reformed Books & Ebooks", description: "Explore English Presbyterian and Reformed theology from Kidderminster Press. Browse our print and digital editions.", prefix: "./", schema: homeSchema })}
   <body class="storefront-page">
     <a class="skip-link" href="#main">Skip to content</a>
     ${header("./", "books")}
@@ -213,7 +213,7 @@ for (const [page, current] of [["about/index.html", "about"], ["confessions/inde
   await writeFile(file, html.replace(/[ \t]+$/gm, "").replace("publicaions", "publications"));
 }
 
-const supportDescription = "If you’ve found our free PDFs and EPUBs useful, you can help us keep them free and bring more hard-to-find works of Christian theology back into print.";
+const supportDescription = "If you’ve found our editions useful, you can help us bring more hard-to-find works of Christian theology back into print.";
 const supportTitle = "Support Kidderminster Press";
 const options = [
   { title: "One-time gift", price: "Choose your amount", label: "Give once", url: support.oneTime },
@@ -236,7 +236,7 @@ const supportPage = `<!doctype html>
         ${options.map(({ title, price, period, label, url }) => `<li class="support-option"><h2>${title}</h2><p class="support-price">${price}</p>${period ? `<p class="support-period">${period}</p>` : ""}<a class="support-button" href="${escape(url)}">${label}</a></li>`).join("\n        ")}
       </ul>
       <div class="support-details">
-        <p>Support is optional. All monthly amounts fund the same work; all ebooks remain free.</p>
+        <p>Support is optional. All monthly amounts fund the same work.</p>
         <p>Monthly support renews until canceled. <a href="${escape(support.manage)}">Manage or cancel monthly support</a>.</p>
       </div>
     </main>
