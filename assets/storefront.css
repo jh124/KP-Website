@@ -40,6 +40,8 @@
 .storefront-footer > div { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 .storefront-footer a { font-size: 14px; text-decoration: none; }
 .storefront-footer a:hover { text-decoration: underline; }
+.footer-follow { display: flex; flex: 0 0 100%; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.footer-follow-label { font-size: 14px; font-weight: 600; }
 .book-back-link { display: flex; align-items: center; width: fit-content; min-height: 30px; margin: 28px 0 42px; font: 14px/1.5 var(--sans); color: var(--muted); }
 .product-hero { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 70px; align-items: start; }
 .product-visual, .product-summary { min-width: 0; }
