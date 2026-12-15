@@ -78,7 +78,8 @@ export async function checkConfessions() {
   assert.match(data.passages['wcf.1.2'].html, /<table/);
   const page = await readFile(new URL('confessions/index.html', root), 'utf8');
   assert.doesNotMatch(page, /About the text|reader-source/);
+  assert.ok(page.includes('<a href="../books/reformed-confessions-reader/"><cite>A Topical Reader of the Reformed Confessions</cite></a>'));
   const css = await readFile(new URL('assets/confessions.css', root), 'utf8');
-  assert.match(css, /--accent:\s*var\(--site-accent\)/);
+  assert.match(css, /--accent:\s*#6b1f2a/);
   console.log('Checked 99 topics, all 1,146 source passages, complete reference coverage, corrected readings, 82 legacy links, and mapping regressions.');
 }
