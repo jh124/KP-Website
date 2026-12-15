@@ -23,8 +23,8 @@
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="mask-icon" href="../safari-pinned-tab.svg" color="#292929">
     <link rel="stylesheet" href="../assets/styles.css?v=shared-footer-1">
-    <link rel="stylesheet" href="../assets/confessions.css?v=monochrome-layout-1">
-    <script type="module" src="../assets/confessions.js?v=6"></script>
+    <link rel="stylesheet" href="../assets/confessions.css?v=reader-7">
+    <script type="module" src="../assets/confessions.js?v=7"></script>
     <script defer src="../assets/mobile-menu.js?v=disclosures-2"></script>
   <link rel="stylesheet" href="../assets/storefront.css?v=footer-3">
   </head>
@@ -47,102 +47,125 @@
     </header>
 
     <main id="main">
-      <section class="reader-introduction wrap" aria-labelledby="reader-title">
-        <p class="reader-eyebrow">A comparative reader</p>
+      <div class="reader-wide">
         <h1 id="reader-title">The Reformed Confessions <em>in parallel</em></h1>
-        <p class="reader-lede">Choose a topic and compare up to four confessions, side by side.</p>
-        <p class="reader-edition">From <a href="../downloads/reformed-confessions-reader.pdf?v=5b262a5f4358"><cite>A Topical Reader of the Reformed Confessions</cite></a>, edited by Jackson Harper.</p>
-      </section>
-
-      <div class="reader-toolbar" id="reader-toolbar">
-        <div class="reader-wide">
-          <div class="topic-controls">
-            <div class="search-field">
-              <label for="reader-search">Find a topic or passage</label>
-              <input id="reader-search" type="search" placeholder="Search topics, text, or references…" autocomplete="off" disabled aria-describedby="search-status">
-            </div>
-            <div class="topic-field">
-              <label id="topic-label" for="topic">Topic</label>
-              <button id="topic" class="dropdown-trigger topic-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="topic-browser" aria-labelledby="topic-label topic-name" disabled><span id="topic-name">Loading topics…</span></button>
-              <div id="topic-browser" class="dropdown-panel topic-browser" role="dialog" aria-label="Browse topics" hidden>
-                <div class="dropdown-heading topic-browser-heading"><span>All topics</span><button id="close-topic-browser" type="button" class="text-button" aria-label="Close topic browser">Close</button></div>
-                <div id="topic-list" class="dropdown-list topic-list" role="region" aria-label="All topics" tabindex="0"></div>
-              </div>
-            </div>
-            <div class="topic-steps" role="group" aria-label="Browse topics">
-              <button id="previous-topic" class="step-button" type="button" aria-label="Previous topic" title="Previous topic" disabled>←</button>
-              <button id="next-topic" class="step-button" type="button" aria-label="Next topic" title="Next topic" disabled>→</button>
-            </div>
-          </div>
-          <div class="reader-options">
-            <details id="confession-picker" class="reader-dropdown toolbar-disclosure">
-              <summary class="dropdown-trigger"><span>Choose confessions <span id="selection-count"></span></span></summary>
-              <div class="dropdown-panel confession-panel">
-                <div class="dropdown-heading"><span>Choose confessions</span><button type="button" class="text-button close-dropdown" aria-label="Close confession choices">Close</button></div>
-                <p class="dropdown-help">Select up to four. Your choices stay selected as you browse topics.</p>
-                <div id="confession-choices" class="dropdown-list confession-choices" role="group" aria-label="Choose up to four confessions"></div>
-              </div>
-            </details>
-            <button id="compare-available" class="text-button" type="button" disabled>Compare available</button>
-            <span id="search-status" class="search-status" role="status"></span>
-            <button id="show-search-results" class="text-button" type="button" aria-controls="search-results" aria-expanded="false" hidden>Show results</button>
-            <button id="next-match" class="text-button" type="button" hidden>Next match</button>
-            <div class="reader-actions">
-              <button id="copy-comparison" class="text-button" type="button" disabled>Copy link</button>
-              <details id="reading-options" class="reader-dropdown toolbar-disclosure reading-disclosure">
-                <summary class="dropdown-trigger"><span>Reading options</span></summary>
-                <div class="dropdown-panel reading-panel">
-                  <div class="dropdown-heading"><span>Reading options</span><button type="button" class="text-button close-dropdown" aria-label="Close reading options">Close</button></div>
-                  <div class="dropdown-content reading-controls">
-                    <div class="font-controls" role="group" aria-label="Text size">
-                      <span>Text size</span>
-                      <button id="smaller-text" type="button" aria-label="Smaller text">A−</button>
-                      <output id="font-size" aria-live="polite">17px</output>
-                      <button id="larger-text" type="button" aria-label="Larger text">A+</button>
-                    </div>
-                    <div class="layout-controls" role="group" aria-label="Reading layout">
-                      <button id="columns-view" type="button" aria-pressed="true">Columns</button>
-                      <button id="stacked-view" type="button" aria-pressed="false">Stacked</button>
-                    </div>
-                    <button id="print-comparison" class="text-button" type="button">Print comparison</button>
-                    <button id="clear-confessions" class="text-button" type="button" disabled>Clear selections</button>
-                  </div>
-                </div>
-              </details>
-            </div>
-          </div>
+        <div id="reader-toolbar" class="reader-toolbar" role="group" aria-label="Comparison tools">
+          <button id="open-search" type="button" aria-label="Search topics, passages or references" aria-keyshortcuts="/" aria-haspopup="dialog" disabled>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            <span>Search<span class="search-hint"> topics or passages</span></span><kbd>/</kbd>
+          </button>
+          <button id="choose-confessions" type="button" aria-haspopup="dialog" disabled>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M9 4v16m6-16v16"/></svg>
+            Confessions <span id="selection-count"></span>
+          </button>
+          <button id="open-options" type="button" aria-label="Reading options" title="Reading options" aria-haspopup="dialog" disabled>
+            <span aria-hidden="true" class="type-icon">Aa</span><span class="tool-label">Reading</span>
+          </button>
+          <button id="copy-comparison" type="button" aria-label="Copy link to this comparison" title="Copy link" disabled>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6m-4 8-2 2a4.25 4.25 0 0 1-6-6l4-4a4.25 4.25 0 0 1 5 0m1-2 2-2a4.25 4.25 0 0 1 6 6l-4 4a4.25 4.25 0 0 1-5 0"/></svg>
+            <span class="tool-label">Copy link</span>
+          </button>
         </div>
+        <p id="reader-loading" role="status">Loading the comparison…</p>
+        <div id="load-error" class="reader-empty" hidden>
+          <p role="alert">The comparison could not be loaded.</p>
+          <button id="retry-reader" class="plain-action" type="button">Try again</button>
+        </div>
+        <noscript><style>#reader-loading, #reader-toolbar { display: none; }</style><p>Enable JavaScript to compare confessions, or <a href="../downloads/reformed-confessions-reader.pdf?v=5b262a5f4358">read the complete Topical Reader as a PDF</a>.</p></noscript>
+        <section class="reader-results" aria-label="Confession comparison" hidden>
+          <div id="search-tools" hidden>
+            <button id="show-search-results" type="button" aria-haspopup="dialog"></button>
+            <button id="next-match" type="button" hidden>Next match</button>
+            <button id="clear-search" type="button" class="close" aria-label="Clear search"></button>
+          </div>
+          <div class="reader-context">
+            <button id="previous-topic" class="step-button" type="button" aria-label="Previous topic" disabled>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+              <span>Previous</span>
+            </button>
+            <h2 aria-live="polite">
+              <button id="topic" type="button" aria-haspopup="dialog" aria-controls="topic-browser" title="Browse all topics">
+                <span class="topic-caption"><span id="topic-group"></span><span id="topic-index"></span></span>
+                <span id="topic-title"></span>
+              </button>
+            </h2>
+            <button id="next-topic" class="step-button" type="button" aria-label="Next topic" disabled>
+              <span>Next</span>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <div id="coverage" hidden><span></span><button id="use-available" type="button" class="plain-action">Compare available texts</button></div>
+          <div id="mobile-pager" class="mobile-pager" role="group" aria-label="Jump to a selected confession"></div>
+          <div class="reader-grid" id="comparison-columns"></div>
+          <div id="empty-comparison" class="reader-empty" hidden>
+            <p>Choose up to four texts to read together.</p>
+            <button id="fill-empty" class="primary-action" type="button">Compare available texts</button>
+          </div>
+          <nav id="topic-navigation" aria-label="Continue reading">
+            <button type="button" id="back-topic"><span>← Previous topic</span><strong></strong></button>
+            <button type="button" id="forward-topic"><span>Next topic →</span><strong></strong></button>
+          </nav>
+        </section>
+        <p class="reader-edition">From <a href="../downloads/reformed-confessions-reader.pdf?v=5b262a5f4358"><cite>A Topical Reader of the Reformed Confessions</cite></a>, edited by Jackson Harper.</p>
       </div>
 
-      <section class="reader-wide reader-results" aria-label="Confession comparison">
-        <section id="search-results" class="search-results" aria-labelledby="search-results-heading" hidden>
-          <div class="search-results-heading"><h2 id="search-results-heading">Search results</h2><button id="hide-search-results" type="button" class="text-button">Hide results</button></div>
-          <p class="search-results-help">Choose a result to read the matching passage.</p>
-          <div id="search-results-list" class="search-results-list" role="region" aria-label="Search results" tabindex="0"></div>
-          <div id="no-results" class="reader-empty" hidden><p>No topics or passages match your search.</p><button id="clear-search" class="text-button" type="button">Clear search</button></div>
-        </section>
-        <div class="reader-context">
-          <div><p id="topic-group"></p><h2 id="topic-title"></h2></div>
-          <p id="selection-status" role="status">Loading the corrected Reader…</p>
+      <dialog id="topic-browser" aria-labelledby="browser-title">
+        <div class="dialog-heading"><h2 id="browser-title">Browse topics</h2><button type="button" class="close" aria-label="Close topic browser"></button></div>
+        <div class="search-field">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input id="reader-search" type="search" placeholder="Search topics, passages or references" autocomplete="off" aria-label="Search topics, passages or references" aria-describedby="search-status">
         </div>
-        <p id="reader-loading" class="reader-loading" role="status">Loading the comparison…</p>
-        <p id="action-status" class="action-status" role="status"></p>
-        <div id="share-fallback" class="share-fallback" hidden>
-          <label for="share-url">Copy this comparison link</label><input id="share-url" type="url" readonly>
-        </div>
-        <div id="load-error" class="reader-error" hidden>
-          <p>The comparison could not be loaded. Please try again.</p>
-          <button id="retry-reader" class="retry" type="button">Try again</button>
-        </div>
-        <div id="mobile-pager" class="mobile-pager" role="group" aria-label="Jump to a selected confession"></div>
-        <p class="swipe-note" id="swipe-note" hidden>Swipe between confessions, or choose Stacked in Reading options.</p>
-        <div class="reader-grid" id="comparison-columns"></div>
-        <div id="empty-comparison" class="reader-empty" hidden><p>Choose confessions above, or compare those available for this topic.</p><button id="fill-empty" class="text-button" type="button">Compare available confessions</button></div>
-        <noscript><p class="reader-error">Enable JavaScript to compare confessions, or <a href="../downloads/reformed-confessions-reader.pdf?v=5b262a5f4358">read the complete Topical Reader as a PDF</a>.</p></noscript>
-      </section>
+        <p id="search-status" role="status"></p>
+        <div id="topic-list" class="dialog-list" aria-label="All topics" role="region"></div>
+        <div id="search-results-list" class="dialog-list" aria-label="Search results" role="region" hidden></div>
+        <div id="no-results" class="reader-empty" hidden><p>No matching topics or passages.</p><button id="reset-query" type="button" class="plain-action">Browse all topics</button></div>
+      </dialog>
 
+      <dialog id="confession-picker" aria-labelledby="picker-title">
+        <div class="dialog-heading"><h2 id="picker-title">Choose confessions</h2><button type="button" class="close" aria-label="Close confession choices"></button></div>
+        <p id="picker-mode"></p>
+        <p id="selection-status" role="status"></p>
+        <div id="confession-choices" class="dialog-list" role="group" aria-label="Choose up to four confessions"></div>
+        <div class="dialog-actions">
+          <button id="compare-available" type="button" class="plain-action">Auto-select</button>
+          <button id="clear-confessions" type="button" class="plain-action">Clear</button>
+          <button type="button" class="primary-action done">Done</button>
+        </div>
+      </dialog>
+
+      <dialog id="change-confession" aria-labelledby="change-title">
+        <div class="dialog-heading"><h2 id="change-title">Change confession</h2><button type="button" class="close" aria-label="Close confession menu"></button></div>
+        <div id="replacements" class="dialog-list"></div>
+        <div class="dialog-actions">
+          <button id="move-left" type="button">← Move left</button>
+          <button id="move-right" type="button">Move right →</button>
+          <button id="remove-confession" class="plain-action" type="button">Remove</button>
+        </div>
+      </dialog>
+
+      <dialog id="reading-options" aria-labelledby="options-title">
+        <div class="dialog-heading"><h2 id="options-title">Reading options</h2><button type="button" class="close" aria-label="Close reading options"></button></div>
+        <div class="reading-controls">
+          <div role="group" aria-label="Text size"><span>Text size</span>
+            <button id="smaller-text" type="button" aria-label="Smaller text">A−</button>
+            <output id="font-size" aria-live="polite">17px</output>
+            <button id="larger-text" type="button" aria-label="Larger text">A+</button>
+          </div>
+          <div role="group" aria-label="Reading layout"><span>Layout</span>
+            <button id="columns-view" type="button" aria-pressed="true">Columns</button>
+            <button id="stacked-view" type="button" aria-pressed="false">Stacked</button>
+          </div>
+        </div>
+        <div class="dialog-actions"><button id="print-comparison" type="button" class="plain-action">Print comparison</button><button type="button" class="primary-action done">Done</button></div>
+      </dialog>
+
+      <template id="reference-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></template>
+      <p id="action-status" role="status"></p>
+      <dialog id="share-fallback" aria-labelledby="share-title">
+        <div class="dialog-heading"><h2 id="share-title">Copy link</h2><button type="button" class="close" aria-label="Close"></button></div>
+        <input id="share-url" type="url" aria-label="Comparison link" readonly>
+      </dialog>
     </main>
-
     <footer class="site-footer storefront-footer wrap">
       <div class="footer-main">
         <div class="footer-identity">

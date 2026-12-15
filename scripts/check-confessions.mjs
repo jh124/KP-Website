@@ -79,6 +79,6 @@ export async function checkConfessions() {
   const page = await readFile(new URL('confessions/index.html', root), 'utf8');
   assert.doesNotMatch(page, /About the text|reader-source/);
   const css = await readFile(new URL('assets/confessions.css', root), 'utf8');
-  assert.match(css, /--accent:\s*#6b1f2a/);
+  assert.match(css, /--accent:\s*var\(--site-accent\)/);
   console.log('Checked 99 topics, all 1,146 source passages, complete reference coverage, corrected readings, 82 legacy links, and mapping regressions.');
 }
