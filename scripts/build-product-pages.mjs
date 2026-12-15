@@ -36,6 +36,9 @@ function cartButton(book) {
   return `<lulu-buy-button data-purchase-controls buy-button-id="${escape(widget.buyButtonId)}" variant="button-only"></lulu-buy-button>`;
 }
 
+const storefrontVersion = "footer-3";
+const menuVersion = "disclosures-2";
+
 function head({ title, description, prefix, pathname = "/", book, schema, extraStyles }) {
   const image = book ? `${origin}/assets/covers/${book.cover}` : `${origin}/assets/kp-link-preview.png`;
   const imageAlt = book ? `Front cover of ${book.title}` : "Kidderminster Press logo";
@@ -63,8 +66,8 @@ function head({ title, description, prefix, pathname = "/", book, schema, extraS
     <link rel="apple-touch-icon" href="${prefix}apple-touch-icon.png">
     <link rel="mask-icon" href="${prefix}safari-pinned-tab.svg" color="#292929">
     <link rel="stylesheet" href="${prefix}assets/styles.css?v=shared-footer-1">
-    <link rel="stylesheet" href="${prefix}assets/storefront.css?v=${book?.salePrice ? "sale-prices-1" : "simple-cards-1"}">
-    ${extraStyles ? `<link rel="stylesheet" href="${prefix}assets/${extraStyles}">\n    ` : ""}<script defer src="${prefix}assets/mobile-menu.js?v=footer-back-1"></script>
+    <link rel="stylesheet" href="${prefix}assets/storefront.css?v=${storefrontVersion}">
+    ${extraStyles ? `<link rel="stylesheet" href="${prefix}assets/${extraStyles}">\n    ` : ""}<script defer src="${prefix}assets/mobile-menu.js?v=${menuVersion}"></script>
     <script type="module" src="${prefix}assets/products.js"></script>
     <script type="application/ld+json">${json(schema)}</script>
   </head>`;
@@ -97,8 +100,43 @@ function ebookSupport(prefix) {
 
 function footer(prefix) {
   return `<footer class="site-footer storefront-footer wrap">
-      <p>© <span id="year" data-current-year>${new Date().getFullYear()}</span> Kidderminster Press</p>
-      <div><a href="${prefix}about/">About</a><a href="https://x.com/kidderpress?s=11" target="_blank" rel="noopener noreferrer">Follow on X</a><a href="mailto:jack@kidderminsterpress.com">Contact: jack@kidderminsterpress.com</a>${supportLink(prefix)}</div>
+      <div class="footer-main">
+        <div class="footer-identity">
+          <a class="footer-home" href="${prefix}">
+            <img src="${prefix}assets/monogram.svg" width="48" height="48" alt="">
+            Kidderminster Press
+          </a>
+          <a class="footer-email" href="mailto:jack@kidderminsterpress.com">jack@kidderminsterpress.com</a>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="${prefix}#books">Books</a>
+          <a href="${prefix}about/">About</a>
+          <a href="${prefix}support/" aria-label="Support Kidderminster Press">Support</a>
+          <details class="footer-follow">
+            <summary>Follow</summary>
+            <div class="footer-socials">
+              <a href="https://x.com/kidderpress?s=11" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 2h6.2l5.1 7.1L19.4 2h2.4l-7.4 8.6L22.6 22h-6.2l-5.6-7.8L4 22H1.6l8-9.3L2 2Zm3.3 1.7 12 16.6h2L7.3 3.7Z"/></svg>X
+              </a>
+              <a href="https://www.instagram.com/kidderminsterpress/" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/></g><circle cx="17.8" cy="6.3" r="1.3"/></svg>Instagram
+              </a>
+              <a href="https://www.facebook.com/share/1FML8YqVfy/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22.5 12a10.5 10.5 0 1 0-12.2 10.36V15H7.6v-3h2.7V9.65c0-2.7 1.6-4.2 4.13-4.2.91 0 1.83.08 2.57.22v2.8h-1.61c-1.32 0-1.69.68-1.69 1.65V12h3.14l-.51 3H13.7v7.36A10.5 10.5 0 0 0 22.5 12Z"/></svg>Facebook
+              </a>
+              <a href="https://www.youtube.com/@kidderminsterpress" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 4.3c-9.8 0-10.9.2-10.9 7.7S2.2 19.7 12 19.7s10.9-.2 10.9-7.7S21.8 4.3 12 4.3ZM10 8.6v6.8l6-3.4Z"/></svg>YouTube
+              </a>
+            </div>
+          </details>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <p>© <span id="year" data-current-year>${new Date().getFullYear()}</span> Kidderminster Press</p>
+        <button class="footer-top" type="button" hidden>Back to top
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 14V2m-5 5 5-5 5 5"/></svg>
+        </button>
+      </div>
     </footer>`;
 }
 
@@ -208,6 +246,8 @@ for (const [page, current] of [["about/index.html", "about"], ["confessions/inde
   const file = new URL(page, root);
   let html = await readFile(file, "utf8");
   if (current) html = html.replace(/<header class="site-header wrap">[\s\S]*?<\/header>/, header("../", current));
+  html = html.replace(/storefront\.css\?v=[^"]+/, `storefront.css?v=${storefrontVersion}`)
+    .replace(/mobile-menu\.js\?v=[^"]+/, `mobile-menu.js?v=${menuVersion}`);
   html = html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/, footer("../"));
   html = html.replace('<input type="email"', '<input aria-label="Email address" type="email"');
   await writeFile(file, html.replace(/[ \t]+$/gm, "").replace("publicaions", "publications"));

@@ -24,14 +24,26 @@ if (backLink && document.referrer) {
   }
 }
 
-// Keep the native mobile disclosure menu functional without JavaScript.
-document.querySelectorAll(".mobile-menu").forEach((menu) => {
+// Leave the URL alone so the comparison reader keeps its topic and filters.
+const footerTop = document.querySelector(".footer-top");
+if (footerTop) {
+  footerTop.hidden = false;
+  footerTop.addEventListener("click", () => {
+    document.querySelector(".site-header .brand, main a")?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  });
+}
+
+// Both disclosures also work without JavaScript.
+document.querySelectorAll(".mobile-menu, .footer-follow").forEach((menu) => {
   menu.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => { menu.open = false; });
   });
-  document.addEventListener("pointerdown", (event) => {
+  const closeOutside = (event) => {
     if (menu.open && !menu.contains(event.target)) menu.open = false;
-  });
+  };
+  document.addEventListener("pointerdown", closeOutside);
+  document.addEventListener("focusin", closeOutside);
   menu.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && menu.open) {
       menu.open = false;

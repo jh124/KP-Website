@@ -53,9 +53,19 @@ assert.deepEqual(actualSupportOptions.map(([, title, href, label]) => [title, hr
   expectedSupportOptions.map(([title, key, label]) => [title, support[key], label]));
 assert.ok(supportHtml.includes(`href="${support.manage}">Manage or cancel monthly support</a>`));
 assert.match(supportHtml, /Monthly support renews until canceled/);
-for (const [file, html] of htmlByFile) {
-  if (file.endsWith("/support/index.html")) continue;
-  assert.match(html, /href="(?:\.\.\/|\.\/)+support\/">Support Kidderminster Press<\/a>/);
+// The records page shares the footer but has its own noindex policy.
+const footerPages = new Map(htmlByFile);
+footerPages.set("records/index.html", await readFile(path.join(root, "records/index.html"), "utf8"));
+for (const [file, html] of footerPages) {
+  const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+  assert.ok(footer, `Missing footer: ${file}`);
+  assert.match(footer, /href="(?:\.\.\/|\.\/)+support\/" aria-label="Support Kidderminster Press">Support<\/a>/);
+  assert.ok(footer.includes('href="mailto:jack@kidderminsterpress.com"'));
+  const follow = footer.match(/<details class="footer-follow">\s*<summary>Follow<\/summary>([\s\S]*?)<\/details>/)?.[1];
+  assert.ok(follow, `Missing Follow menu: ${file}`);
+  const socials = [...follow.matchAll(/<a href="(https:[^"]+)" target="_blank" rel="noopener noreferrer">/g)];
+  assert.deepEqual(socials.map(([, href]) => new URL(href).hostname),
+    ["x.com", "www.instagram.com", "www.facebook.com", "www.youtube.com"], file);
 }
 for (const book of products) {
   const html = htmlByFile.get(path.join(root, `books/${book.slug}/index.html`));
