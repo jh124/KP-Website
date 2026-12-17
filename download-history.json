@@ -3,7 +3,7 @@
   "timeZone": "America/New_York",
   "weekStartsOn": 0,
   "trackingStartedAt": "2026-11-18T19:11:37Z",
-  "recordedAt": "2026-12-17T14:32:45.268Z",
+  "recordedAt": "2026-12-17T19:16:19.898Z",
   "checkedDates": [
     "2026-11-18",
     "2026-11-19",
@@ -527,12 +527,12 @@
     },
     "847656608": {
       "name": "james-hadow-two-works.pdf",
-      "count": 15,
+      "count": 16,
       "days": {
         "2026-12-08": 5,
         "2026-12-12": 2,
         "2026-12-14": 7,
-        "2026-12-17": 1
+        "2026-12-17": 2
       }
     },
     "847656652": {
