@@ -3,7 +3,7 @@
   "timeZone": "America/New_York",
   "weekStartsOn": 0,
   "trackingStartedAt": "2026-11-18T19:11:37Z",
-  "recordedAt": "2026-12-17T19:16:19.898Z",
+  "recordedAt": "2026-12-18T01:58:15.665Z",
   "checkedDates": [
     "2026-11-18",
     "2026-11-19",
@@ -458,13 +458,14 @@
     },
     "847656238": {
       "name": "baxter-cure-of-melancholy-and-gods-goodness-vindicated.pdf",
-      "count": 12,
+      "count": 13,
       "days": {
         "2026-12-08": 5,
         "2026-12-09": 1,
         "2026-12-10": 2,
         "2026-12-12": 2,
-        "2026-12-14": 2
+        "2026-12-14": 2,
+        "2026-12-17": 1
       }
     },
     "847656292": {
