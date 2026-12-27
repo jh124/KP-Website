@@ -107,6 +107,18 @@
       .jumps summary { list-style: none; cursor: pointer; color: var(--wine); text-align: center; padding: .7rem; }
       .jumps summary::-webkit-details-marker { display: none; }
       .marker { color: var(--wine); text-decoration: none; }
+      .marker[id^="chapter-"] {
+        display: inline-block;
+        white-space: nowrap;
+        font-size: .86em;
+        line-height: 1.25;
+        vertical-align: .04em;
+        padding: .05em .38em;
+        margin-inline-end: .18em;
+        border: 1px solid #cfbabc;
+        border-radius: .2em;
+        background: #f3eded;
+      }
       .book .date { text-align: right; }
       .book .trailer { text-align: center; color: var(--wine); letter-spacing: .18em; margin: 2em 0; }
       .book #appendix-1 { margin-top: 1rem; }
