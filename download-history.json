@@ -3,7 +3,7 @@
   "timeZone": "America/New_York",
   "weekStartsOn": 0,
   "trackingStartedAt": "2026-11-18T19:11:37Z",
-  "recordedAt": "2026-12-29T13:09:07.595Z",
+  "recordedAt": "2026-12-29T20:47:50.896Z",
   "checkedDates": [
     "2026-11-18",
     "2026-11-19",
@@ -385,12 +385,13 @@
     },
     "847655836": {
       "name": "augustine-on-marriage-and-concupiscence.epub",
-      "count": 19,
+      "count": 20,
       "days": {
         "2026-12-07": 3,
         "2026-12-08": 11,
         "2026-12-09": 3,
-        "2026-12-13": 2
+        "2026-12-13": 2,
+        "2026-12-29": 1
       }
     },
     "847655893": {
