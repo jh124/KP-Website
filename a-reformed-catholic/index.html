@@ -146,7 +146,12 @@
         .book .byline { margin: .75em auto; }
         .book .description { max-width: 33em; margin-bottom: .7em; }
       }
+      .reader-return .book-back-link {
+        margin: 0; min-height: 44px; gap: .4em; color: var(--wine); text-decoration: none;
+      }
+      @media screen { .reader-return + .book .intro { margin-top: clamp(.75rem, 6vw - 44px, 1.75rem); } }
       @media print {
+        .reader-return { display: none; }
         .site-header, .site-footer, .reading-bar, .jumps, .book .actions, .skip-link { display: none; }
         body { display: block; background: white; color: #000; }
         .book { width: 100%; font-size: 11pt; line-height: 1.35; }
@@ -246,6 +251,9 @@
             <span role="status" class="screen-note"></span>
           </div>
         </div>
+      </div>
+      <div class="reader-return wrap">
+        <a class="book-back-link" href="/after-rome/"><span aria-hidden="true">←</span> After Rome</a>
       </div>
       <article class="book" aria-label="A Reformed Catholic">
         <section id="title-page" data-label="Title page" class="intro">
