@@ -1,0 +1,117 @@
+/* The text remains usable without the optional narration controls. */
+.reading-tools button.listen-open {
+  gap: .42em;
+  color: var(--wine);
+  font: 500 .9375rem/1.4 var(--sans);
+  flex-shrink: 0;
+}
+.reading-tools button.listen-open:hover { text-decoration: underline; text-underline-offset: .23em; }
+.listen-open svg, .listen button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+@media (max-width: 500px) {
+  .reading-tools { gap: .25rem; }
+}
+@media (max-width: 356px) {
+  .reading-tools.wrap { width: calc(100% - 1.25rem); }
+  .reading-tools summary, .reading-tools button.listen-open { gap: .25em; font-size: .875rem; }
+}
+html.listen-on { scroll-padding-bottom: calc(var(--listen-height, 10rem) + 1rem); }
+.listen-on body { padding-bottom: var(--listen-height, 10rem); }
+::highlight(kp-speaking) { background-color: #f3dfad; color: #292018; }
+.listen-mark i { position: absolute; background: #e2ad383f; pointer-events: none; }
+.listen {
+  position: fixed;
+  z-index: 3;
+  inset: auto 0 0;
+  padding: .65rem 1rem calc(.5rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+  box-shadow: 0 -3px 15px #32251c0a;
+  font: .9375rem/1.4 var(--sans);
+  accent-color: var(--wine);
+  max-height: 48vh;
+  overflow: auto;
+}
+.listen-inner {
+  display: grid;
+  max-width: 54rem;
+  margin: auto;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "transport chapter speed follow" "transport seek speed follow";
+  column-gap: 1.1rem;
+}
+.listen select {
+  color: var(--ink);
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  padding: .3em;
+  min-height: 2.375rem;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.listen select.listen-chapter { grid-area: chapter; width: 100%; font: 1.0625rem/1.25 var(--serif); }
+.listen-speed { grid-area: speed; }
+.listen-follow { grid-area: follow; display: flex; gap: .4em; align-items: center; min-height: 44px; cursor: pointer; }
+.listen-follow input { width: 1.1rem; height: 1.1rem; margin: 0; }
+.listen-transport { grid-area: transport; display: flex; align-items: center; }
+.listen button {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  color: var(--wine);
+  cursor: pointer;
+  padding: 0; border: 0; border-radius: 50%;
+  background: none;
+}
+.listen button:hover { background: #6b1f2a0d; }
+.listen button:disabled { opacity: .4; cursor: default; }
+.listen button.listen-play { color: white; background: var(--wine); }
+.listen button.listen-play:hover { background: #511520; }
+.listen-play svg { fill: currentColor; stroke-width: 1; }
+.listen-seek {
+  grid-area: seek;
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  font-variant-numeric: tabular-nums;
+  font-size: .8125rem;
+}
+.listen-seek input { flex: 1; width: 100%; min-width: 0; height: 2rem; margin: 0; cursor: pointer; }
+.listen p { margin: .15rem 0 0; text-align: center; font-size: .8rem; color: #615751; }
+.listen p.listen-problem { color: var(--wine); }
+@media (max-width: 740px) {
+  .listen { padding: .5rem .7rem calc(.45rem + env(safe-area-inset-bottom)); }
+  .listen-inner {
+    max-width: 31rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "chapter chapter chapter" "seek seek seek" "transport speed follow";
+    column-gap: .55rem;
+  }
+  .listen select.listen-speed { font-size: 1rem; width: 5.1rem; justify-self: center; }
+  .listen-follow { font-size: .875rem; }
+  .listen p { margin-top: .36rem; }
+}
+@media (max-width: 370px) {
+  .listen-inner { column-gap: .25rem; }
+  .listen button { width: 36px; }
+  .listen button.listen-play { width: 42px; height: 42px; }
+  .listen-follow { font-size: .8rem; }
+  .listen select.listen-speed { padding-inline: 0; }
+  .listen p { font-size: .75rem; }
+}
+@media print {
+  .listen, .listen-mark { display: none; }
+  .listen-on body { padding-bottom: 0; }
+  ::highlight(kp-speaking) { background: transparent; color: inherit; }
+}
