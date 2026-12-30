@@ -76,6 +76,7 @@ function head({ title, description, prefix, pathname = "/", book, schema, extraS
 function header(prefix, current = "") {
   const nav = (mobile = false) => `<a class="nav-link${current === "books" ? " active" : ""}" href="${prefix}#books">Books</a>
         ${mobile ? "" : `<a class="nav-link" href="${prefix}confessions/"${current === "confessions" ? ' aria-current="page"' : ""}>Compare confessions</a>`}
+        <a class="nav-link" href="${prefix}after-rome/">After Rome</a>
         <a class="nav-link" href="${prefix}about/"${current === "about" ? ' aria-current="page"' : ""}>About</a>`;
   return `<header class="site-header wrap">
       <a class="brand" href="${prefix}" aria-label="Kidderminster Press home">
