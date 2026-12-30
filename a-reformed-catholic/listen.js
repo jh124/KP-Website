@@ -251,6 +251,7 @@
       audio.defaultPlaybackRate = audio.playbackRate = Number(speed.value);
     }
     // Use one media element for all chapters. Do not fetch a recording until Listen opens.
+    let settleScroll;
     function go(i, seconds, resume) {
       const change = !audio.src || index !== i || !problem.hidden;
       generation++;
@@ -273,6 +274,12 @@
         pending = null;
       }
       sync(true);
+      // An earlier smooth scroll can finish after a fast seek. Recheck once
+      // after it settles, unless the listener has taken over scrolling.
+      clearTimeout(settleScroll);
+      if (follow.checked) settleScroll = setTimeout(() => {
+        if (!panel.hidden && follow.checked) paint();
+      }, 550);
       save();
       if (resume && audio.paused) start();
     }
