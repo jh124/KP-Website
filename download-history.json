@@ -3,7 +3,7 @@
   "timeZone": "America/New_York",
   "weekStartsOn": 0,
   "trackingStartedAt": "2026-11-18T19:11:37Z",
-  "recordedAt": "2026-12-31T10:34:37.597Z",
+  "recordedAt": "2026-12-31T23:37:07.351Z",
   "checkedDates": [
     "2026-11-18",
     "2026-11-19",
@@ -537,13 +537,14 @@
     },
     "847656438": {
       "name": "gouge-sabbaths-sanctification.epub",
-      "count": 17,
+      "count": 18,
       "days": {
         "2026-12-07": 4,
         "2026-12-08": 7,
         "2026-12-09": 4,
         "2026-12-16": 1,
-        "2026-12-28": 1
+        "2026-12-28": 1,
+        "2026-12-31": 1
       }
     },
     "847656506": {
